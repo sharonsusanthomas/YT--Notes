@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>YouTube Notes AI</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+<h1>YouTube to Notes AI</h1>
+
+<input id="url" placeholder="Paste YouTube link">
+
+<button onclick="generate()">Generate Notes</button>
+
+<pre id="result"></pre>
+
+<script>
+
+async function generate(){
+
+let url=document.getElementById("url").value
+
+let res=await fetch("/summarize",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({url:url})
+})
+
+let data=await res.json()
+
+document.getElementById("result").innerText=data.notes
+
+}
+
+</script>
+
+</body>
+
+</html>
